@@ -1,20 +1,20 @@
-# Astrološko predviđanje profesije putem neuronskih mreža
+# OneHotAstro - astrološko predviđanje profesije putem neuronskih mreža
 
 
-Astrolog je projekt dubokog učenja putem neuralnih mreža koji se nalanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
+Astrolog je projekt dubokog učenja putem neuralnih mreža koji se naslanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
 
 
 ## Metodologija
 
 ### Skup podataka
-Model je treniran na kuriranoj bazi podataka od **750 pojedinaca** čiji su podaci o rođenju i potvrđena zanimanja zabilježeni u datoteci `TRAIN_DATA.HOR`; ona međutim nije uključena u javni repozitorij radi zaštite privatnosti podataka, već je dostupan samo konačni proizvod postupka treniranja , tj. .keras  model, lociran u folderu `models`    
-Sama struktura ulaznih podataka inače je jednaka strukturi testnog primjera danog u fajlu `data/TEST_DATA.HOR`, a obje odgovaraju i strukturi podataka baze koju koristi program za izradu horoskopa ZvzWin od ovog autora, kojeg možete pogledati na [ZvzWin](https://gitlab.com/zvone.cu/zvzwin)   
-Tako možete i sami utrenirati vlastiti model ako skupite dovoljno veliki broj natalnih podataka (minimalno 10000>), samo kopirajte vlastitu bazu BAZA.HOR s ZvzWin u folder kao `data/TRAIN_DATA.HOR` i pokrenite `train.py` program;  samo vodite računa da će svako pokretanje train.py pregaziti postojeći model, koji ponekad može biti i bolji nego novokreirani.   
+Model je treniran na skupu podataka od **750 pojedinaca** čiji su podaci o rođenju i njihova zanimanja pohranjeni u datoteci `TRAIN_DATA.HOR`; ona međutim nije uključena u ovaj javni repozitorij radi zaštite privatnosti podataka, već je dostupan samo konačni rezultat postupka treniranja , tj. **.keras**  model, lociran u folderu `models`    
+Sama struktura ulaznih podataka inače je potpuno jednaka strukturi testnog primjera danog u fajlu `data/TEST_DATA.HOR`, a obje odgovaraju strukturi podataka baze koju koristi program za izradu horoskopa ZvzWin od ovog autora, kojeg možete pogledati na [ZvzWin](https://gitlab.com/zvone.cu/zvzwin)   
+Tako možete i sami utrenirati vlastiti model ako skupite dovoljno veliki broj natalnih podataka (minimalno 1000>), samo kopirajte vlastitu bazu BAZA.HOR s vaše ZvzWin aplikacije u folder pod imenom `data/TRAIN_DATA.HOR` i pokrenite `train.py` program;  vodite računa da će svako pokretanje train.py pregaziti postojeći generirani model, koji ponekad može biti i bolji nego novokreirani.   
 
 ### Unos podataka 
 Model uzima zodijačke položaje (znak) 10 planeta: Sunce, Mjesec, Merkur, Venera, Mars, Jupiter, Saturn, Uran, Neptun i Pluton.
 Kako bi ovi podaci bili prikladni za neuronsku mrežu, koristi se **One-Hot kodiranje**.
-- Položaj svakog planeta predstavljen je binarnim vektorom od 12 elemenata (jedan za svaki znak zodijaka).
+- Položaj svakog planeta predstavljen je binarnim vektorom od 12 elemenata (jedan za svaki znak zodijaka) gdje je aktivan samo onaj ulaz koji odgovara znaku zodijaka, dok su svi ostali na vrijednsoti 0.
 - Ukupni ulazni neuralni sloj za jednu osobu je 120 čvorova (10 planeta × 12 znakova).
 
 ![Arhitektura neuronske mreže](nn1.png)
@@ -50,11 +50,11 @@ train.py koristi model tzv. "Deep Sequential Multi-Layer Perceptron" (MLP) tip n
 
 
 ### Postupak treniranja
-- 750 ukupno ulaznih podataka dijeli se na **90:10**, **90% za treniranje i 10% za evaluaciju** treniranog. 
+- 750 ukupno ulaznih podataka podijeljeno je na način **90:10**, **90% za treniranje i 10% za evaluaciju** treniranog. 
 - Treniranje se radi na **batchevima od 32 zapisa**, što ako se uzme u obzir uk. broj podataka za trenažu 750-75=695/32 daje oko 21 batcheva po epohi. 
-- Treniranje prolazi kroz max. 400 **epoha** u kojima se ista navedena metodologija poavlja, a uzima se u obzir model koji daje najtočnija predviđanja tijekom procesa evaluacije nad onih 10& izdvojenih podataka
+- Treniranje prolazi kroz max. 400 **epoha** u kojima se ista navedena metodologija poavlja, a uzima se u obzir epoha koja daje najtočnija predviđanja tijekom procesa evaluacije nad onih 10% izdvojenih podataka
 - ukoliko nema vidljivog napretka nakon 15 epoha (parametar **patience**) , treniranje se zaustavlja
-- U svakoj epohi nasumično 30-tak % neuronskih veza (parametar **Dropout**)se randomizira kako bi se NN omogućilo da ne zapadne u "ćorsokak" tj. lokalni minimum loss-a koji je veći od idealnog. 
+- U svakoj epohi nasumično se određeni postotak neuronskih veza (parametar **Dropout**) randomizira kako bi se NN omogućilo da ne zapadne u "overfit" . 
 - Primjer izvještaja treniranja sa odrađenih 38 epoha i dostignutom točnošču predviđanja na 10% evaluacijskih podataka **od 40% , što je skoro 1 red veličine (10x) više od slučajog pogađanja** (1/15=6.7%)
 ```
 Epoch 1/400
@@ -84,11 +84,12 @@ Evaluation Scores: Loss, Accuracy = [3.548581123352051, 0.4000000059604645]
 ```
 
 
-## Tehnološki paket
+## Korištena tehnologija
 - ​​**Python 3.12+**
 - **TensorFlow 2.18+ / Keras 3.x**
 - **NumPy** (Manipulacija podacima)
 - Mogućnost pokretanja neovisno o operativnom sustavu
+- Preporučen IDE: VS Code
 
 ## Struktura projekta
 - `trainer/`
