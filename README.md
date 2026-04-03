@@ -1,7 +1,7 @@
-# Astrolog - Predviđanje profesije putem neuronskih mreža
+# Astrološko predviđanje profesije putem neuronskih mreža
 
 
-Astrolog je projekt dubokog učenja koji se nalanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
+Astrolog je projekt dubokog učenja putem neuralnih mreža koji se nalanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
 
 
 ## Metodologija
@@ -17,17 +17,36 @@ Kako bi ovi podaci bili prikladni za neuronsku mrežu, koristi se **One-Hot kodi
 - Položaj svakog planeta predstavljen je binarnim vektorom od 12 elemenata (jedan za svaki znak zodijaka).
 - Ukupni ulazni neuralni sloj za jednu osobu je 120 čvorova (10 planeta × 12 znakova).
 
-
-
-### Arhitektura neuronske mreže
-Projekt koristi sekvencijalnu neuronsku mrežu izgrađenu s Keras/TensorFlow:
-- **Ulazni sloj:** 120 čvorova (jednokratno kodirani položaji planeta).
-- **Skriveni slojevi:** Višestruki gusti (potpuno povezani) slojevi s ReLU aktivacijom za hvatanje nelinearnih odnosa (prikaz na slici) 
-- **Izlazni sloj:** Softmax aktivacijski sloj, gdje svaki čvor predstavlja određeno zanimanje. Izlaz daje raspodjelu vjerojatnosti za sva moguća zanimanja.  
-- Profesije koje su obuhvaćene ovim modelom su 
-
 ![Arhitektura neuronske mreže](nn1.png)
 
+### Arhitektura neuronske mreže
+train.py koristi model tzv. "Deep Sequential Multi-Layer Perceptron" (MLP) tip neuralne mreže za klasifikaciju u više klasa; modeliran je pomoću Keras/TensorFlow python paketa.
+- **Ulazni sloj:** 120 čvorova (one-hot kodirani položaji 10 planeta i 12 zodijačkih znakova ).
+- **Unutarnji slojevi:**:
+- Sloj 1: 256 neurona, ReLU aktivacija, 30% random dropout.
+- Sloj 2: 512 neurona, ReLU aktivacija, 35% random dropout.
+- Sloj 3: 512 neurona, ReLU aktivacija, 25% random dropout.
+- Sloj 4: 256 neurona, ReLU aktivacija, 20% random dropout.
+- Sloj 5: 128 neurona, ReLU aktivacija.
+- Napomena: Svi gusti slojevi koriste inicijalizaciju težina random_normal 
+
+- **Izlazni sloj:** Softmax aktivacijski sloj s 15 neurona, gdje svaki izlaz daje raspodjelu vjerojatnosti za jedno od 15 zanimanja.  Ukupna vjerojatnost svih izlaza je 1 (100%). 
+**Profesije** koje su obuhvaćene modelom su : 
+- arhitekt
+- filozof
+- foto-model
+- glumac
+- kompozitor
+- pjesnik
+- pjevač
+- političar
+- porno-glumac
+- režiser
+- slikar
+- sportaš
+- tv-voditelj
+- vojnik
+- znanstvenik
 
 
 ### Postupak treniranja
@@ -36,8 +55,33 @@ Projekt koristi sekvencijalnu neuronsku mrežu izgrađenu s Keras/TensorFlow:
 - Treniranje prolazi kroz max. 400 **epoha** u kojima se ista navedena metodologija poavlja, a uzima se u obzir model koji daje najtočnija predviđanja tijekom procesa evaluacije nad onih 10& izdvojenih podataka
 - ukoliko nema vidljivog napretka nakon 15 epoha (parametar **patience**) , treniranje se zaustavlja
 - U svakoj epohi nasumično 30-tak % neuronskih veza (parametar **Dropout**)se randomizira kako bi se NN omogućilo da ne zapadne u "ćorsokak" tj. lokalni minimum loss-a koji je veći od idealnog. 
+- Primjer izvještaja treniranja sa odrađenih 38 epoha i dostignutom točnošču predviđanja na 10% evaluacijskih podataka **od 40% , što je skoro 1 red veličine (10x) više od slučajog pogađanja** (1/15=6.7%)
+```
+Epoch 1/400
+20/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.1812 - loss: 2.5647
+Epoch 1: val_accuracy improved from None to 0.20000, saving model to models/Astrolog1_best_zodiac_v1.keras
 
+Epoch 1: finished saving model to models/Astrolog1_best_zodiac_v1.keras
+22/22 ━━━━━━━━━━━━━━━━━━━━ 3s 37ms/step - accuracy: 0.2095 - loss: 2.4518 - val_accuracy: 0.2000 - val_loss: 2.2774
+Epoch 2/400
+19/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.2796 - loss: 2.2219  
+Epoch 2: val_accuracy did not improve from 0.20000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 18ms/step - accuracy: 0.2526 - loss: 2.2569 - val_accuracy: 0.2000 - val_loss: 2.1948
+...
+...
+Epoch 37/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8954 - loss: 0.2754
+Epoch 37: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.9079 - loss: 0.2585 - val_accuracy: 0.3200 - val_loss: 4.3273
+Epoch 38/400
+18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.9389 - loss: 0.1939 
+Epoch 38: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 18ms/step - accuracy: 0.9183 - loss: 0.2434 - val_accuracy: 0.3467 - val_loss: 4.6396
+3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 19ms/step - accuracy: 0.4000 - loss: 3.5486
 
+Evaluation Scores: Loss, Accuracy = [3.548581123352051, 0.4000000059604645]
+3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 51ms/step
+```
 
 
 ## Tehnološki paket
@@ -95,6 +139,13 @@ python trainer/use.py
 ```
 
 Skripta će ispisati modelom predviđene vjerojatnosti pojedine profesije za svaku osobu u testnoj datoteci data/TEST_DATA.HOR .    
+Kao test primjer dani su podaci 2 poznata pisca, i njihovi rezultati , koji možda znače da su promašili profesiju, da bi bili još bolji glumci ili pjevači nego što su pisci, što je doduše teško za povjerovat:    
+```
+Predicted rezults for:
+Name: Thomas_Bernhard, Best fit Index: 3, Best fit Label: glumac, Probability: 0.7331734300
+Name: Svetislav_Basara, Best fit Index: 6, Best fit Label: pjevač, Probability: 0.5968216658
+```
+
 
 ## Licenca
 Ovaj projekt licenciran je pod **Creative Commons Attribution-NoDerivs 4.0 International (CC BY-ND 4.0)**.
