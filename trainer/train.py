@@ -2,7 +2,6 @@
 Created : 2018.09.28
 Modified: 2026.03.26 - model optimization with help of Gemini ai
 
-@author: zvone
 '''
 import load_data as ld  # Import the custom data loading module
 import numpy as np      # Import numpy for numerical and array operations

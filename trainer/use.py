@@ -2,7 +2,6 @@
 Created : 2018.09.28
 Modified: 2026.03.25 - output more human readable
 
-@author: zvone
 
 To enable runing under venv (enabling 'activate' script) in windows OS, for nonpermament solution (this session)  run in Powershel :
 >Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process

@@ -2,7 +2,6 @@
 Created : 2018.09.28
 Modified: 2026.03.26 - code optimization  
 
-@author: zvone
 '''
 
 #import pandas as pd
