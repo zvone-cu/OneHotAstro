@@ -1,3 +1,12 @@
+#Lista potrebnih dependencija projekta je kreirana na slj. način:
+#
+# - na uspostavljenom okolišu pokrenuti aktivnu venv sesiju (linux):
+# >source venv/bin/activate 
+# >pip freeze | sed 's/==.*//' > venv.txt
+#
+#Import dependencija na novom okolišu (win/linux) kreira se na slj. način:
+#    >pip install -r venv.txt
+#
 absl-py
 astunparse
 cachetools
