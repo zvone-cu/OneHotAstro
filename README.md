@@ -1,7 +1,7 @@
 # OneHotAstro - astrološko predviđanje profesije putem neuronskih mreža
 
 
-Astrolog je projekt dubokog učenja putem neuralnih mreža koji se naslanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
+OneHot Astro je projekt dubokog učenja putem neuralnih mreža koji se naslanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
 
 
 ## Metodologija
@@ -87,17 +87,17 @@ Evaluation Scores: Loss, Accuracy = [3.548581123352051, 0.4000000059604645]
 ## Korištena tehnologija
 - ​​**Python 3.12+**
 - **TensorFlow 2.18+ / Keras 3.x**
-- **NumPy** (Manipulacija podacima)
-- Mogućnost pokretanja neovisno o operativnom sustavu
+- **NumPy** 
+- instalacija neovisna o operativnom sustavu
 - Preporučen IDE: VS Code
 
 ## Struktura projekta
 - `trainer/`
-- `use.py`: Glavna skripta za izvođenje predviđanja pomoću utreniranog modela.
-- `train.py`: Skript za treniranje modela, u slučaju da ga opskrbite svojim TRAIN_DATA.HOR skupom podataka kako je opisano u uvodnom dijelu
+- `use.py`: Glavna skripta za predviđanje ; koristi utrenirani model .keras tipa u  folderu `/models`
+- `train.py`: Skripta za treniranje modela, u slučaju da ga opskrbite svojim TRAIN_DATA.HOR skupom podataka kako je opisano u uvodnom dijelu
 - `models/`
-- `Astrolog1_best_zodiac_v1.keras`: trenirani model od strane autora na osnovu 750 rođendana javnih osoba
-- `profession_labels.npy`: pomoćni fajl koji mapira naziva profesija pronađene u podacima
+- `Astrolog1_best_zodiac_v1.keras`: dostupni trenirani model od strane autora na osnovu 750 rođendana javnih osoba
+- `profession_labels.npy`: pomoćni fajl koji dinamički mapira nazive profesija pronađene u podacima
 - `data/`
 - `TRAIN_DATA.HOR`: Zbirka trenažnih podataka (obrisana iz razloga kao što je objašnjeno u uvodu), možete je rekreirati vlastitim podacima    
 - `TEST_DATA.HOR`: Zbirka testnih slučajeva 
@@ -140,7 +140,7 @@ python trainer/use.py
 ```
 
 Skripta će ispisati modelom predviđene vjerojatnosti pojedine profesije za svaku osobu u testnoj datoteci data/TEST_DATA.HOR .    
-Kao test primjer dani su podaci 2 poznata pisca, i njihovi rezultati , koji možda znače da su promašili profesiju, da bi bili još bolji glumci ili pjevači nego što su pisci, što je doduše teško za povjerovat:    
+Kao test primjer dani su podaci 2 poznata pisca, i njihovi rezultati , koji možda znače da bi bili još bolji glumci ili pjevači nego što su pisci, što je doduše teško za povjerovat:    
 ```
 Predicted rezults for:
 Name: Thomas_Bernhard, Best fit Index: 3, Best fit Label: glumac, Probability: 0.7331734300
