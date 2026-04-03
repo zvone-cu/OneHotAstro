@@ -1,7 +1,7 @@
 # OneHotAstro - astrološko predviđanje profesije putem neuronskih mreža
 
 
-OneHot Astro je projekt dubokog učenja putem neuralnih mreža koji se naslanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
+OneHotAstro je projekt dubokog učenja putem neuralnih mreža koji se naslanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
 
 
 ## Metodologija
