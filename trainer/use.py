@@ -3,8 +3,11 @@ Created : 2018.09.28
 Modified: 2026.03.25 - output more human readable
 
 
-To enable runing under venv (enabling 'activate' script) in windows OS, for nonpermament solution (this session)  run in Powershel :
+To enable runing under venv (enabling 'activate' script) in windows OS, for nonpermament solution (this session)  run in Powershel as admin:
 >Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+
+or more permanently:
+>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 '''
 import load_data as ld  # Import the custom data loading module
