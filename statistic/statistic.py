@@ -62,7 +62,7 @@ def load_data(file_path):
 
 def plot_deviations(profession, p_idx, deviations, planet_names, sign_names):
     print(f"\n[ PLOTTING RELATIVE DEVIATIONS FOR PROFESSION: {profession.upper()} ]")
-    plt.style.use('seaborn-v0_8-darkgrid') 
+    #plt.style.use('seaborn-v0_8-darkgrid') 
 
     # Define colors for each zodiac sign based on element
     # Fire: Ari, Leo, Sag -> Red
