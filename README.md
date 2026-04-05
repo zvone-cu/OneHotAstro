@@ -95,12 +95,15 @@ Evaluation Scores: Loss, Accuracy = [3.548581123352051, 0.4000000059604645]
 - `trainer/`
 - `use.py`: Glavna skripta za predviđanje ; koristi utrenirani model .keras tipa u  folderu `/models`
 - `train.py`: Skripta za treniranje modela, u slučaju da ga opskrbite svojim TRAIN_DATA.HOR skupom podataka kako je opisano u uvodnom dijelu
+- `statistic/`
+- `statistic.py`: Skripta kreira statistički izvještaj o distribuciji 10 planeta kroz znakove zodijaka ovisno o pojedinim skupinama zanimanja u svrhu statističke evaluacije pretpostavke o povezanosti "astroloških" faktora s odabirom zanimanja; Po želji, program uz tekst report može generirati i .png grafove za pojedine planete  (u folderu `reports/statistic`;  priloženi grafovi su generirani obradom baze na kojoj je treniran .keras model)
 - `models/`
 - `Astrolog1_best_zodiac_v1.keras`: dostupni trenirani model od strane autora na osnovu 750 rođendana javnih osoba
 - `profession_labels.npy`: pomoćni fajl koji dinamički mapira nazive profesija pronađene u podacima
 - `data/`
 - `TRAIN_DATA.HOR`: Zbirka trenažnih podataka (obrisana iz razloga kao što je objašnjeno u uvodu), možete je rekreirati vlastitim podacima    
 - `TEST_DATA.HOR`: Zbirka testnih slučajeva 
+
 
 ## Instalacija i postavljanje
 
