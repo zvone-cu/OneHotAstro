@@ -29,14 +29,41 @@ def train (histogram_YES: bool  ,   saveModel : bool, epohe : int)     :  # Defi
     import keras  # Import Keras API
     import tensorflow  # Import TensorFlow backend
     from keras.models import Sequential  # Import Sequential model for linear stack of layers
-    from keras.layers import Dense, Dropout  # Import Dense (fully connected) and Dropout (regularization) layers
+    from keras.layers import Dense, Dropout, Lambda, Rescaling  # Import Rescaling for weight application
     from tensorflow.keras.optimizers import Adam  # Import Adam optimizer for gradient descent
     from keras.callbacks import EarlyStopping, ModelCheckpoint  # Import callbacks for training control
 
+    # Calculate planetary weights for the Lambda layer to adjust feature importance
+    # 10 planets are used, each represented by 12 one-hot encoded inputs (total 120 features)
+    num_planets = 10
+    inputs_per_planet = 12
+    # Define the range of influence (Sun = 5.0x, Pluto = 1.0x)
+    start_weight = 5.0
+    end_weight = 1.0
+    
+    # Calculate the step decrement for linear change across the 10 planets
+    if num_planets > 1:
+        weight_decrement_per_step = (start_weight - end_weight) / (num_planets - 1)
+    else:
+        weight_decrement_per_step = 0
+
+    # Build a list of weights where each planet's 12 features get the same calculated weight
+    weights_list = []
+    for i in range(num_planets):
+        current_weight = start_weight - (i * weight_decrement_per_step)
+        weights_list.extend([current_weight] * inputs_per_planet)
+    
+    # Use numpy array for weights. Rescaling layer handles this correctly during serialization.
+    weights_np = np.array(weights_list, dtype='float32')
+
     classifier = Sequential();   # Initialize the neural network as a sequential model
 
-    # Add the input layer: 256 neurons, normal distribution initialization, ReLU activation, 120 input dimensions (zodiac one-hot)
-    classifier.add(Dense(units=256, kernel_initializer='random_normal',  activation='relu',  input_dim=120   )  );
+    # Use Rescaling layer as the first layer to apply the weights to the 120 input features.
+    # This makes the astrological importance weighting a permanent and serializable part of the model.
+    classifier.add(Rescaling(scale=weights_np, input_shape=(120,)))
+
+    # Add the input layer: 256 neurons, normal distribution initialization, ReLU activation
+    classifier.add(Dense(units=256, kernel_initializer='random_normal',  activation='relu'    )  );
     classifier.add(Dropout(0.3));  # Randomly deactivate 30% of neurons to prevent overfitting
     classifier.add(Dense(units=512, kernel_initializer='random_normal',  activation='relu'    )  );  # Hidden layer with 512 neurons
     classifier.add(Dropout(0.35));  # Randomly deactivate 35% of neurons
@@ -63,34 +90,40 @@ def train (histogram_YES: bool  ,   saveModel : bool, epohe : int)     :  # Defi
     # classifier.save('models/Astrolog1.keras')
 
 
-    # The following block is for evaluation and prediction
+    # The following block is for model evaluation, prediction, and final analysis of results
     
+    # Calculate performance metrics on the test set (Loss and Accuracy)
     scores = classifier.evaluate(xTest, yTest, verbose=1)
 
     print ("\nEvaluation Scores: Loss, Accuracy =", scores)
 
-    rezultat = classifier.predict(xTest) # Predict probabilities for the test set
+    # Perform predictions on the test set and get probabilities for each class
+    rezultat = classifier.predict(xTest) 
 
-    # Get actual and predicted labels for human-readable output
+    # Determine the index of the class with the highest probability for actual and predicted labels
     actual_labels_indices = np.argmax(yTest, axis=1)
     predicted_labels_indices = np.argmax(rezultat, axis=1)
 
+    # Use the label encoder to map indices back to the original human-readable profession names
     actual_profession_names = le.inverse_transform(actual_labels_indices)
     predicted_profession_names = le.inverse_transform(predicted_labels_indices)
 
+    # Output detailed per-sample comparison between correct and predicted results
     print("\nDetailed Prediction Results for Test Set:")
     for i in range(len(xTest)):
         predicted_probability = rezultat[i, predicted_labels_indices[i]]
         print(f"Sample {i+1}: Correct: {actual_profession_names[i]}, Predicted: {predicted_profession_names[i]} (Probability: {predicted_probability:.10f})")
 
-    np.save('models/profession_labels.npy', le.classes_) # Save the class names
+    # Save the label classes (profession names) for use by the prediction/inference scripts
+    np.save('models/profession_labels.npy', le.classes_)
 
-    # Calculate overall success and failure percentages
+    # Calculate overall success and failure percentages based on exact label matches
     correct_predictions = np.sum(actual_labels_indices == predicted_labels_indices)
     total_samples = len(xTest)
     success_percentage = (correct_predictions / total_samples) * 100
     failure_percentage = 100 - success_percentage
 
+    # Output the final performance summary
     print(f"\nOverall Test Sample Prediction Success: {success_percentage:.2f}%")
     print(f"Overall Test Sample Prediction Failure: {failure_percentage:.2f}%")
 

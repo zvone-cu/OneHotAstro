@@ -13,11 +13,18 @@ import os
 import sys
 import matplotlib.pyplot as plt
 
-#minimalni potrebni broj osoba neke profesije za obradu
+# Minimal required number of samples per profession for statistical processing
 minimumSamples=12   
 
 
 def load_data(file_path):
+    """
+    Parses the .HOR data file to count planetary occurrences in zodiac signs for each profession.
+    Returns:
+    - counts: 3D array (professions, planets, zodiac signs)
+    - persons_per_prof: array with total sample counts per profession
+    - unique_profs: list of supported profession names
+    """
     unique_profs = [
         "arhitekt", "filozof", "foto-model", "glumac", "kompozitor",
         "pjesnik", "pjevač", "političar", "porno-glumac", "režiser",
@@ -25,7 +32,7 @@ def load_data(file_path):
     ]
     prof_to_idx = {prof: i for i, prof in enumerate(unique_profs)}
     
-    # Initialize 3D array: (15 professions, 10 planets, 12 zodiac signs)
+    # Initialize 3D array: 15 professions, 10 planets, 12 zodiac signs
     counts = np.zeros((15, 10, 12), dtype=int)
     persons_per_prof = np.zeros(15, dtype=int)
     
@@ -36,7 +43,7 @@ def load_data(file_path):
                 continue
             
             parts = line.split()
-            if len(parts) < 13:
+            if len(parts) < 13: # Basic validation of line format
                 continue
             
             prof_name = parts[0]
@@ -47,12 +54,13 @@ def load_data(file_path):
             persons_per_prof[prof_idx] += 1
             
             try:
-                # Planets data are the last 11 values, we use first 10
+                # Planetary positions (degrees) are the last 11 values, we process the first 10
                 planets_data = [float(x) for x in parts[-11:]]
                 for planet_idx in range(10):
                     degree = planets_data[planet_idx]
+                    # Convert 360 degrees to 12 zodiac signs (30 degrees each)
                     sign_idx = int(degree // 30)
-                    if sign_idx >= 12:
+                    if sign_idx >= 12: # Handle edge cases for exactly 360
                         sign_idx = 11
                     counts[prof_idx, planet_idx, sign_idx] += 1
             except ValueError:
@@ -185,15 +193,18 @@ def main(profession_name=None, plots=False):
         print(f"{prof:<15} : {persons_per_prof[i]:>4} samples")
     print("="*40)
 
-    # Calculate relative deviation
+    # Calculate relative deviation from uniform distribution
+    # Formula: (Actual Count - Expected Mean) / Expected Mean
+    # This shows how much a planetary position in a sign deviates from statistical randomness (8.33% expectation per sign)
     deviations = np.zeros((15, 10, 12), dtype=float)
     for p_idx in range(15):
         total = persons_per_prof[p_idx]
         if total > 0:
             expected_per_sign = total / 12.0
-            deviations[p_idx] = (counts[p_idx]-expected_per_sign) / expected_per_sign
+            # Broadcast the mean to all planets/signs for the current profession
+            deviations[p_idx] = (counts[p_idx] - expected_per_sign) / expected_per_sign
 
-    # Determine which professions to process
+    # Determine which target professions to process based on function parameters or command-line arguments
     target_profs = []
     if profession_name:
         if profession_name == 'all':
@@ -206,12 +217,14 @@ def main(profession_name=None, plots=False):
         else:
             target_profs = [sys.argv[1]]
     else:
-        # Default to all if no argument is provided
+        # Default to all available professions if no specific request is made
         target_profs = professions
 
+    # Process statistics and generate visualizations for each selected profession
     for prof in target_profs:
         p_idx = professions.index(prof)
         count = persons_per_prof[p_idx]
+        # Skip professions with too few samples to avoid misleading statistical noise
         if count < minimumSamples:
             print(f"\nSkipping profession '{prof.upper()}': insufficient data ({count} samples, minimum {minimumSamples} required).")
             continue
@@ -225,5 +238,5 @@ if __name__ == "__main__":
     #main("filozof")
     #main("filozof", False)
     #main("filozof", True)
-    #main("porno-glumac", False)
+
     

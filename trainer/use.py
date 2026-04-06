@@ -20,8 +20,9 @@ def use (): # Define function to load data and use the model for prediction
 
     fajl = 'data/TEST_DATA.HOR' # Define the path to the test data file
 
+    keras.config.enable_unsafe_deserialization()
+    
     x, y = ld.loadData(False, fajl) # Load and preprocess the test data (x=features, y=names/identifiers)
-
 
     # Load the trained model from the specified file path
     classifier = keras.models.load_model("models/Astrolog1_best_zodiac_v1.keras", compile = True)
