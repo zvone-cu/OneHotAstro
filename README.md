@@ -16,6 +16,7 @@ Model uzima zodijačke položaje (znak) 10 planeta: Sunce, Mjesec, Merkur, Vener
 Kako bi ovi podaci bili prikladni za neuronsku mrežu, koristi se **One-Hot kodiranje**.
 - Položaj svakog planeta predstavljen je binarnim vektorom od 12 elemenata (jedan za svaki znak zodijaka) gdje je aktivan samo onaj ulaz koji odgovara znaku zodijaka, dok su svi ostali na vrijednsoti 0.
 - Ukupni ulazni neuralni sloj za jednu osobu je 120 čvorova (10 planeta × 12 znakova).
+- Utjecaj na konačni rezultat ulaza astroloških planeta modeliran je tako da opada od sunca prema sporom plutonu koji ima više utjecaja na generacije ljudi, u omjeru 5:1 
 
 ![Arhitektura neuronske mreže](nn1.png)
 
