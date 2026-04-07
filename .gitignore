@@ -4,3 +4,5 @@ __pycache__/
 models_archive/
 .idea/
 #*.png
+.project
+.pydevproject

@@ -1,57 +1,42 @@
 # OneHotAstro - astrološko predviđanje profesije putem neuronskih mreža
 
 
-OneHotAstro je projekt dubokog učenja putem neuralnih mreža koji se naslanja na pretpostavku da postoji odrđena korelacija između astroloških položaja planeta i zanimanja neke osobe. Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  
+OneHotAstro je projekt "strojnog" učenja putem modeliranja neuralnih mreža koji se naslanja na pretpostavci da postoji odrđena korelacija između astroloških položaja planeta i zanimanja osoba. 
 
 
 ## Metodologija
 
 ### Skup podataka
-Model je treniran na skupu podataka od **750 pojedinaca** čiji su podaci o rođenju i njihova zanimanja pohranjeni u datoteci `TRAIN_DATA.HOR`; ona međutim nije uključena u ovaj javni repozitorij radi zaštite privatnosti podataka, već je dostupan samo konačni rezultat postupka treniranja , tj. **.keras**  model, lociran u folderu `models`    
-Sama struktura ulaznih podataka inače je potpuno jednaka strukturi testnog primjera danog u fajlu `data/TEST_DATA.HOR`, a obje odgovaraju strukturi podataka baze koju koristi program za izradu horoskopa ZvzWin od ovog autora, kojeg možete pogledati na [ZvzWin](https://gitlab.com/zvone.cu/zvzwin)   
+Kao ulazni skup podataka uzima položaje 10 tradicionalnih astroloških "planeta" u nekom od 12 znakova zodijaka.  Treniranje se odvija na skupu podataka o rođenju i zanimanju **750 pojedinaca** pohranjenih u datoteci `data/TRAIN_DATA.HOR`; ona međutim nije uključena u ovaj javni repozitorij radi zaštite privatnosti podataka, već je dostupan samo konačni rezultat postupka treniranja , tj. **.keras**  model, lociran u folderu `models`    
+Struktura ulaznih podataka `data/TRAIN_DATA.HOR` je inače potpuno jednaka strukturi testnog primjera danog u fajlu `data/TEST_DATA.HOR`, a obje odgovaraju strukturi podataka baze koju koristi program za izradu horoskopa ZvzWin od ovog autora, kojeg možete pogledati na [ZvzWin](https://gitlab.com/zvone.cu/zvzwin)   
 Tako možete i sami utrenirati vlastiti model ako skupite dovoljno veliki broj natalnih podataka (minimalno 1000>), samo kopirajte vlastitu bazu BAZA.HOR s vaše ZvzWin aplikacije u folder pod imenom `data/TRAIN_DATA.HOR` i pokrenite `train.py` program;  vodite računa da će svako pokretanje train.py pregaziti postojeći generirani model, koji ponekad može biti i bolji nego novokreirani.   
 
-### Unos podataka 
+### Obrada podataka 
 Model uzima zodijačke položaje (znak) 10 planeta: Sunce, Mjesec, Merkur, Venera, Mars, Jupiter, Saturn, Uran, Neptun i Pluton.
 Kako bi ovi podaci bili prikladni za neuronsku mrežu, koristi se **One-Hot kodiranje**.
 - Položaj svakog planeta predstavljen je binarnim vektorom od 12 elemenata (jedan za svaki znak zodijaka) gdje je aktivan samo onaj ulaz koji odgovara znaku zodijaka, dok su svi ostali na vrijednsoti 0.
 - Ukupni ulazni neuralni sloj za jednu osobu je 120 čvorova (10 planeta × 12 znakova).
-- Utjecaj na konačni rezultat ulaza astroloških planeta modeliran je tako da opada od sunca prema sporom plutonu koji ima više utjecaja na generacije ljudi, u omjeru 5:1 
 
 ![Arhitektura neuronske mreže](nn1.png)
 
 ### Arhitektura neuronske mreže
 train.py koristi model tzv. "Deep Sequential Multi-Layer Perceptron" (MLP) tip neuralne mreže za klasifikaciju u više klasa; modeliran je pomoću Keras/TensorFlow python paketa.
-- **Ulazni sloj:** 120 čvorova (one-hot kodirani položaji 10 planeta i 12 zodijačkih znakova ).
+- **Ulazni sloj:** 120 čvorova (one-hot kodirani položaji 10 planeta i 12 zodijačkih znakova ).    
+Ulazi su ponderirani u omjeru 4:1, tako da njihov značaj opada od sunca prema sporom plutonu koji više utječe generacijski
 - **Unutarnji slojevi:**:
 - Sloj 1: 256 neurona, ReLU aktivacija, 30% random dropout.
 - Sloj 2: 512 neurona, ReLU aktivacija, 35% random dropout.
 - Sloj 3: 512 neurona, ReLU aktivacija, 25% random dropout.
 - Sloj 4: 256 neurona, ReLU aktivacija, 20% random dropout.
-- Sloj 5: 128 neurona, ReLU aktivacija.
-- Napomena: Svi gusti slojevi koriste inicijalizaciju težina random_normal 
+- Sloj 5: 128 neurona, ReLU aktivacija.    
+Napomena: Svi gusti slojevi koriste inicijalizaciju težina random_normal 
 
-- **Izlazni sloj:** Softmax aktivacijski sloj s 15 neurona, gdje svaki izlaz daje raspodjelu vjerojatnosti za jedno od 15 zanimanja.  Ukupna vjerojatnost svih izlaza je 1 (100%). 
-**Profesije** koje su obuhvaćene modelom su : 
-- arhitekt
-- filozof
-- foto-model
-- glumac
-- kompozitor
-- pjesnik
-- pjevač
-- političar
-- porno-glumac
-- režiser
-- slikar
-- sportaš
-- tv-voditelj
-- vojnik
-- znanstvenik
+- **Izlazni sloj:** Softmax aktivacijski sloj s 15 neurona, gdje svaki izlaz daje raspodjelu vjerojatnosti za jedno od 15 zanimanja.  Ukupna vjerojatnost svih izlaza je 1 (100%).   
+**Profesije** koje su obuhvaćene modelom su : **arhitekt, filozof, foto-model, - glumac, kompozitor, pjesnik, pjevač, političar, porno-glumac, režiser, slikar, sportaš, tv-voditelj, vojnik, znanstvenik**
 
 
 ### Postupak treniranja
-- 750 ukupno ulaznih podataka podijeljeno je na način **90:10**, **90% za treniranje i 10% za evaluaciju** treniranog. 
+- 750 ukupno ulaznih podataka podijeljeno je na način **90:10**, **90% za treniranje i 10% za evaluaciju** . 
 - Treniranje se radi na **batchevima od 32 zapisa**, što ako se uzme u obzir uk. broj podataka za trenažu 750-75=695/32 daje oko 21 batcheva po epohi. 
 - Treniranje prolazi kroz max. 400 **epoha** u kojima se ista navedena metodologija poavlja, a uzima se u obzir epoha koja daje najtočnija predviđanja tijekom procesa evaluacije nad onih 10% izdvojenih podataka
 - ukoliko nema vidljivog napretka nakon 15 epoha (parametar **patience**) , treniranje se zaustavlja
@@ -59,29 +44,30 @@ train.py koristi model tzv. "Deep Sequential Multi-Layer Perceptron" (MLP) tip n
 - Primjer izvještaja treniranja sa odrađenih 38 epoha i dostignutom točnošču predviđanja na 10% evaluacijskih podataka **od 40% , što je skoro 1 red veličine (10x) više od slučajog pogađanja** (1/15=6.7%)
 ```
 Epoch 1/400
-20/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.1812 - loss: 2.5647
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.1679 - loss: 2.5446   
 Epoch 1: val_accuracy improved from None to 0.20000, saving model to models/Astrolog1_best_zodiac_v1.keras
 
 Epoch 1: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 3s 37ms/step - accuracy: 0.2095 - loss: 2.4518 - val_accuracy: 0.2000 - val_loss: 2.2774
+22/22 ━━━━━━━━━━━━━━━━━━━━ 3s 35ms/step - accuracy: 0.2259 - loss: 2.4205 - val_accuracy: 0.2000 - val_loss: 2.2232
 Epoch 2/400
-19/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.2796 - loss: 2.2219  
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.2562 - loss: 2.2482
 Epoch 2: val_accuracy did not improve from 0.20000
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 18ms/step - accuracy: 0.2526 - loss: 2.2569 - val_accuracy: 0.2000 - val_loss: 2.1948
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.2407 - loss: 2.2760 - val_accuracy: 0.2000 - val_loss: 2.2272
 ...
 ...
-Epoch 37/400
-21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8954 - loss: 0.2754
-Epoch 37: val_accuracy did not improve from 0.40000
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.9079 - loss: 0.2585 - val_accuracy: 0.3200 - val_loss: 4.3273
-Epoch 38/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.9389 - loss: 0.1939 
-Epoch 38: val_accuracy did not improve from 0.40000
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 18ms/step - accuracy: 0.9183 - loss: 0.2434 - val_accuracy: 0.3467 - val_loss: 4.6396
-3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 19ms/step - accuracy: 0.4000 - loss: 3.5486
+Epoch 29/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.9345 - loss: 0.2115
+Epoch 29: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.9287 - loss: 0.2096 - val_accuracy: 0.3467 - val_loss: 4.3091
+Epoch 30/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.9276 - loss: 0.2283
+Epoch 30: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.9198 - loss: 0.2476 - val_accuracy: 0.3467 - val_loss: 4.3192
+3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.4000 - loss: 3.0068
 
-Evaluation Scores: Loss, Accuracy = [3.548581123352051, 0.4000000059604645]
-3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 51ms/step
+Evaluation Scores: Loss, Accuracy = [3.0067710876464844, 0.4000000059604645]
+3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 52ms/step 
+
 ```
 
 
@@ -97,7 +83,7 @@ Evaluation Scores: Loss, Accuracy = [3.548581123352051, 0.4000000059604645]
 - `use.py`: Glavna skripta za predviđanje ; koristi utrenirani model .keras tipa u  folderu `/models`
 - `train.py`: Skripta za treniranje modela, u slučaju da ga opskrbite svojim TRAIN_DATA.HOR skupom podataka kako je opisano u uvodnom dijelu
 - `statistic/`
-- `statistic.py`: Skripta kreira statistički izvještaj o distribuciji 10 planeta kroz znakove zodijaka ovisno o pojedinim skupinama zanimanja u svrhu statističke evaluacije pretpostavke o povezanosti "astroloških" faktora s odabirom zanimanja; Po želji, program uz tekst report može generirati i .png grafove za pojedine planete  (u folderu `reports/statistic`;  priloženi grafovi su generirani obradom baze na kojoj je treniran .keras model)
+- `statistic.py`: Skripta kreira statistički izvještaj o distribuciji 10 planeta kroz znakove zodijaka ovisno o pojedinim skupinama zanimanja u svrhu statističke evaluacije pretpostavke o povezanosti "astroloških" faktora s odabirom zanimanja; Po želji, program uz tekst report može generirati i .png grafove za pojedine planete  (u folderu `reports/statistic`;  priloženi grafovi su generirani obradom baze na kojoj je treniran priloženi .keras model)
 - `models/`
 - `Astrolog1_best_zodiac_v1.keras`: dostupni trenirani model od strane autora na osnovu 750 rođendana javnih osoba
 - `profession_labels.npy`: pomoćni fajl koji dinamički mapira nazive profesija pronađene u podacima
@@ -147,8 +133,8 @@ Skripta će ispisati modelom predviđene vjerojatnosti pojedine profesije za sva
 Kao test primjer dani su podaci 2 poznata pisca, i njihovi rezultati , koji možda znače da bi bili još bolji glumci ili pjevači nego što su pisci, što je doduše teško za povjerovat:    
 ```
 Predicted rezults for:
-Name: Thomas_Bernhard, Best fit Index: 3, Best fit Label: glumac, Probability: 0.7331734300
-Name: Svetislav_Basara, Best fit Index: 6, Best fit Label: pjevač, Probability: 0.5968216658
+Name: Thomas_Bernhard, Best fit Index: 7, Best fit Label: političar, Probability: 0.7437777519
+Name: Svetislav_Basara, Best fit Index: 3, Best fit Label: glumac, Probability: 0.9657484889
 ```
 
 

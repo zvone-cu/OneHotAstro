@@ -86,206 +86,228 @@ y.shape= (748, 15)
 xTest.shape= (75, 120)
 yTest.shape= (75, 15)
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1775497737.877942   12708 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1775550574.089967   14824 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1775497740.978584   12708 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1775550576.833753   14824 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
   super().__init__(**kwargs)
-I0000 00:00:1775497741.545332   12708 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+I0000 00:00:1775550577.350310   14824 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
 To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
 WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
 Epoch 1/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.1539 - loss: 2.5966   
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.1679 - loss: 2.5446   
 Epoch 1: val_accuracy improved from None to 0.20000, saving model to models/Astrolog1_best_zodiac_v1.keras
 
 Epoch 1: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 3s 39ms/step - accuracy: 0.2169 - loss: 2.4603 - val_accuracy: 0.2000 - val_loss: 2.2873
+22/22 ━━━━━━━━━━━━━━━━━━━━ 3s 35ms/step - accuracy: 0.2259 - loss: 2.4205 - val_accuracy: 0.2000 - val_loss: 2.2232
 Epoch 2/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.2560 - loss: 2.3229
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.2562 - loss: 2.2482
 Epoch 2: val_accuracy did not improve from 0.20000
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.2600 - loss: 2.2759 - val_accuracy: 0.2000 - val_loss: 2.2141
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.2407 - loss: 2.2760 - val_accuracy: 0.2000 - val_loss: 2.2272
 Epoch 3/400
-21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.2793 - loss: 2.1780 
-Epoch 3: val_accuracy improved from 0.20000 to 0.21333, saving model to models/Astrolog1_best_zodiac_v1.keras
-
-Epoch 3: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 24ms/step - accuracy: 0.2556 - loss: 2.1993 - val_accuracy: 0.2133 - val_loss: 2.2035
+20/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.2321 - loss: 2.2596
+Epoch 3: val_accuracy did not improve from 0.20000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.2541 - loss: 2.2248 - val_accuracy: 0.2000 - val_loss: 2.1803
 Epoch 4/400
-21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 14ms/step - accuracy: 0.2796 - loss: 2.1258
-Epoch 4: val_accuracy improved from 0.21333 to 0.22667, saving model to models/Astrolog1_best_zodiac_v1.keras
-
-Epoch 4: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 24ms/step - accuracy: 0.2689 - loss: 2.1314 - val_accuracy: 0.2267 - val_loss: 2.2027
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.2561 - loss: 2.1575
+Epoch 4: val_accuracy did not improve from 0.20000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.2526 - loss: 2.1458 - val_accuracy: 0.1600 - val_loss: 2.1766
 Epoch 5/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.3274 - loss: 2.0598 
-Epoch 5: val_accuracy improved from 0.22667 to 0.25333, saving model to models/Astrolog1_best_zodiac_v1.keras
+19/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.2867 - loss: 2.1044
+Epoch 5: val_accuracy improved from 0.20000 to 0.24000, saving model to models/Astrolog1_best_zodiac_v1.keras
 
 Epoch 5: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 23ms/step - accuracy: 0.3299 - loss: 2.0192 - val_accuracy: 0.2533 - val_loss: 2.1407
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 25ms/step - accuracy: 0.3046 - loss: 2.0686 - val_accuracy: 0.2400 - val_loss: 2.1173
 Epoch 6/400
-19/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.3566 - loss: 1.8814
-Epoch 6: val_accuracy improved from 0.25333 to 0.26667, saving model to models/Astrolog1_best_zodiac_v1.keras
-
-Epoch 6: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 23ms/step - accuracy: 0.3730 - loss: 1.8565 - val_accuracy: 0.2667 - val_loss: 2.1322
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.3342 - loss: 1.9397
+Epoch 6: val_accuracy did not improve from 0.24000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.3195 - loss: 1.9738 - val_accuracy: 0.2267 - val_loss: 2.1628
 Epoch 7/400
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.4444 - loss: 1.7197
-Epoch 7: val_accuracy improved from 0.26667 to 0.28000, saving model to models/Astrolog1_best_zodiac_v1.keras
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.3802 - loss: 1.7749
+Epoch 7: val_accuracy improved from 0.24000 to 0.26667, saving model to models/Astrolog1_best_zodiac_v1.keras
 
 Epoch 7: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 24ms/step - accuracy: 0.4443 - loss: 1.7096 - val_accuracy: 0.2800 - val_loss: 2.1823
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 21ms/step - accuracy: 0.3715 - loss: 1.8445 - val_accuracy: 0.2667 - val_loss: 2.1576
 Epoch 8/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.4607 - loss: 1.6056
-Epoch 8: val_accuracy improved from 0.28000 to 0.30667, saving model to models/Astrolog1_best_zodiac_v1.keras
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.4218 - loss: 1.7064 
+Epoch 8: val_accuracy improved from 0.26667 to 0.29333, saving model to models/Astrolog1_best_zodiac_v1.keras
 
 Epoch 8: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 28ms/step - accuracy: 0.4666 - loss: 1.5813 - val_accuracy: 0.3067 - val_loss: 2.2264
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 23ms/step - accuracy: 0.4309 - loss: 1.6873 - val_accuracy: 0.2933 - val_loss: 2.1183
 Epoch 9/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.4709 - loss: 1.5846
-Epoch 9: val_accuracy improved from 0.30667 to 0.34667, saving model to models/Astrolog1_best_zodiac_v1.keras
+20/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.4483 - loss: 1.6206 
+Epoch 9: val_accuracy improved from 0.29333 to 0.33333, saving model to models/Astrolog1_best_zodiac_v1.keras
 
 Epoch 9: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 24ms/step - accuracy: 0.5022 - loss: 1.4798 - val_accuracy: 0.3467 - val_loss: 2.2592
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 21ms/step - accuracy: 0.4577 - loss: 1.6224 - val_accuracy: 0.3333 - val_loss: 2.2791
 Epoch 10/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.5557 - loss: 1.2789
-Epoch 10: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.5468 - loss: 1.3134 - val_accuracy: 0.3200 - val_loss: 2.5251
-Epoch 11/400
-19/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.5850 - loss: 1.2295
-Epoch 11: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.5929 - loss: 1.2354 - val_accuracy: 0.2933 - val_loss: 2.5814
-Epoch 12/400
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.6031 - loss: 1.0838 
-Epoch 12: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 18ms/step - accuracy: 0.6018 - loss: 1.1257 - val_accuracy: 0.2933 - val_loss: 2.7518
-Epoch 13/400
-21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.7147 - loss: 0.8197
-Epoch 13: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 20ms/step - accuracy: 0.6701 - loss: 0.9387 - val_accuracy: 0.3200 - val_loss: 3.0307
-Epoch 14/400
-19/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.6624 - loss: 0.9296
-Epoch 14: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 21ms/step - accuracy: 0.6553 - loss: 0.9528 - val_accuracy: 0.2933 - val_loss: 3.3350
-Epoch 15/400
-19/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.6840 - loss: 0.9700
-Epoch 15: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.6835 - loss: 0.9697 - val_accuracy: 0.3067 - val_loss: 3.0574
-Epoch 16/400
-20/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.7258 - loss: 0.7971
-Epoch 16: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.7281 - loss: 0.7817 - val_accuracy: 0.2933 - val_loss: 3.4077
-Epoch 17/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.7914 - loss: 0.6659 
-Epoch 17: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 18ms/step - accuracy: 0.7697 - loss: 0.7061 - val_accuracy: 0.2667 - val_loss: 3.5587
-Epoch 18/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.8118 - loss: 0.5447
-Epoch 18: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.7831 - loss: 0.6342 - val_accuracy: 0.2800 - val_loss: 3.4193
-Epoch 19/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.8488 - loss: 0.4603
-Epoch 19: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.8039 - loss: 0.5684 - val_accuracy: 0.2800 - val_loss: 3.7741
-Epoch 20/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.7953 - loss: 0.5997
-Epoch 20: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.7935 - loss: 0.6002 - val_accuracy: 0.3067 - val_loss: 3.7578
-Epoch 21/400
-19/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.8406 - loss: 0.5101
-Epoch 21: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 19ms/step - accuracy: 0.8276 - loss: 0.5270 - val_accuracy: 0.3067 - val_loss: 3.7434
-Epoch 22/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.8355 - loss: 0.4915
-Epoch 22: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.8410 - loss: 0.4539 - val_accuracy: 0.2800 - val_loss: 3.6744
-Epoch 23/400
-20/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.8854 - loss: 0.3521
-Epoch 23: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.8826 - loss: 0.3785 - val_accuracy: 0.2400 - val_loss: 3.8566
-Epoch 24/400
-18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.9018 - loss: 0.3421
-Epoch 24: val_accuracy did not improve from 0.34667
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.8915 - loss: 0.3277 - val_accuracy: 0.2667 - val_loss: 4.2477
-3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 20ms/step - accuracy: 0.3467 - loss: 2.2592
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.5483 - loss: 1.3992
+Epoch 10: val_accuracy improved from 0.33333 to 0.36000, saving model to models/Astrolog1_best_zodiac_v1.keras
 
-Evaluation Scores: Loss, Accuracy = [2.2591753005981445, 0.3466666638851166]
-3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 56ms/step 
+Epoch 10: finished saving model to models/Astrolog1_best_zodiac_v1.keras
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 20ms/step - accuracy: 0.5379 - loss: 1.4112 - val_accuracy: 0.3600 - val_loss: 2.3689
+Epoch 11/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.5929 - loss: 1.1988
+Epoch 11: val_accuracy did not improve from 0.36000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.5750 - loss: 1.2484 - val_accuracy: 0.3200 - val_loss: 2.7266
+Epoch 12/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.5810 - loss: 1.1428
+Epoch 12: val_accuracy did not improve from 0.36000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.5899 - loss: 1.1695 - val_accuracy: 0.3467 - val_loss: 2.6668
+Epoch 13/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.6531 - loss: 0.9973
+Epoch 13: val_accuracy did not improve from 0.36000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.6478 - loss: 1.0012 - val_accuracy: 0.3333 - val_loss: 3.2041
+Epoch 14/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.6043 - loss: 1.1013
+Epoch 14: val_accuracy did not improve from 0.36000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.6345 - loss: 0.9904 - val_accuracy: 0.3467 - val_loss: 2.8704
+Epoch 15/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.7125 - loss: 0.7999
+Epoch 15: val_accuracy improved from 0.36000 to 0.40000, saving model to models/Astrolog1_best_zodiac_v1.keras
+
+Epoch 15: finished saving model to models/Astrolog1_best_zodiac_v1.keras
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 23ms/step - accuracy: 0.7132 - loss: 0.8187 - val_accuracy: 0.4000 - val_loss: 3.0068
+Epoch 16/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.7397 - loss: 0.7425
+Epoch 16: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.7117 - loss: 0.8040 - val_accuracy: 0.3067 - val_loss: 3.3667
+Epoch 17/400
+20/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.7405 - loss: 0.7056
+Epoch 17: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.7489 - loss: 0.6857 - val_accuracy: 0.3200 - val_loss: 3.3024
+Epoch 18/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.7763 - loss: 0.6542
+Epoch 18: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.7741 - loss: 0.6482 - val_accuracy: 0.3733 - val_loss: 3.2853
+Epoch 19/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8314 - loss: 0.5010
+Epoch 19: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.8128 - loss: 0.5518 - val_accuracy: 0.3867 - val_loss: 3.4291
+Epoch 20/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8454 - loss: 0.4836
+Epoch 20: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.8247 - loss: 0.5441 - val_accuracy: 0.3200 - val_loss: 3.5883
+Epoch 21/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8574 - loss: 0.4706
+Epoch 21: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.8366 - loss: 0.5033 - val_accuracy: 0.3333 - val_loss: 3.7349
+Epoch 22/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8676 - loss: 0.4352
+Epoch 22: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.8514 - loss: 0.4766 - val_accuracy: 0.3067 - val_loss: 3.3954
+Epoch 23/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8427 - loss: 0.4076
+Epoch 23: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.8574 - loss: 0.3993 - val_accuracy: 0.3333 - val_loss: 3.6270
+Epoch 24/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8588 - loss: 0.3740
+Epoch 24: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.8663 - loss: 0.3628 - val_accuracy: 0.3200 - val_loss: 3.7957
+Epoch 25/400
+18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.8609 - loss: 0.3259 
+Epoch 25: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 21ms/step - accuracy: 0.8722 - loss: 0.3407 - val_accuracy: 0.3333 - val_loss: 3.8300
+Epoch 26/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8815 - loss: 0.2984
+Epoch 26: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.8871 - loss: 0.3196 - val_accuracy: 0.3467 - val_loss: 3.8008
+Epoch 27/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.8813 - loss: 0.2774
+Epoch 27: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.8871 - loss: 0.2977 - val_accuracy: 0.3333 - val_loss: 4.1244
+Epoch 28/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.9270 - loss: 0.2268
+Epoch 28: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.9257 - loss: 0.2434 - val_accuracy: 0.3333 - val_loss: 4.1756
+Epoch 29/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.9345 - loss: 0.2115
+Epoch 29: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.9287 - loss: 0.2096 - val_accuracy: 0.3467 - val_loss: 4.3091
+Epoch 30/400
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.9276 - loss: 0.2283
+Epoch 30: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.9198 - loss: 0.2476 - val_accuracy: 0.3467 - val_loss: 4.3192
+3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.4000 - loss: 3.0068
+
+Evaluation Scores: Loss, Accuracy = [3.0067710876464844, 0.4000000059604645]
+3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 52ms/step 
 
 Detailed Prediction Results for Test Set:
-Sample 1: Correct: pjesnik, Predicted: pjesnik (Probability: 0.3651703000)
-Sample 2: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.3482602239)
-Sample 3: Correct: glumac, Predicted: glumac (Probability: 0.2641357183)
-Sample 4: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.4301204383)
-Sample 5: Correct: politiÄŤar, Predicted: pjesnik (Probability: 0.2288771868)
-Sample 6: Correct: politiÄŤar, Predicted: glumac (Probability: 0.6305735111)
-Sample 7: Correct: pjesnik, Predicted: pjesnik (Probability: 0.3350798786)
-Sample 8: Correct: vojnik, Predicted: pjesnik (Probability: 0.3109486401)
-Sample 9: Correct: znanstvenik, Predicted: politiÄŤar (Probability: 0.5845640898)
-Sample 10: Correct: pjesnik, Predicted: pjesnik (Probability: 0.1755161583)
-Sample 11: Correct: pjevaÄŤ, Predicted: glumac (Probability: 0.6052931547)
-Sample 12: Correct: politiÄŤar, Predicted: glumac (Probability: 0.3620822728)
-Sample 13: Correct: glumac, Predicted: glumac (Probability: 0.8789872527)
-Sample 14: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.2874933779)
-Sample 15: Correct: pjesnik, Predicted: politiÄŤar (Probability: 0.3792470992)
-Sample 16: Correct: filozof, Predicted: pjesnik (Probability: 0.4604373574)
-Sample 17: Correct: glumac, Predicted: porno-glumac (Probability: 0.3723041415)
-Sample 18: Correct: pjevaÄŤ, Predicted: porno-glumac (Probability: 0.5996632576)
-Sample 19: Correct: pjesnik, Predicted: pjesnik (Probability: 0.3921234012)
-Sample 20: Correct: pjevaÄŤ, Predicted: porno-glumac (Probability: 0.5969824195)
-Sample 21: Correct: vojnik, Predicted: politiÄŤar (Probability: 0.7609480619)
-Sample 22: Correct: pjevaÄŤ, Predicted: glumac (Probability: 0.7056424618)
-Sample 23: Correct: pjesnik, Predicted: glumac (Probability: 0.2776758969)
-Sample 24: Correct: pjesnik, Predicted: glumac (Probability: 0.5555753112)
-Sample 25: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.3149295151)
-Sample 26: Correct: pjesnik, Predicted: glumac (Probability: 0.8070913553)
-Sample 27: Correct: glumac, Predicted: politiÄŤar (Probability: 0.6209105253)
-Sample 28: Correct: sportaĹˇ, Predicted: porno-glumac (Probability: 0.3878384829)
-Sample 29: Correct: pjesnik, Predicted: glumac (Probability: 0.8984404206)
-Sample 30: Correct: foto-model, Predicted: porno-glumac (Probability: 0.9146395326)
-Sample 31: Correct: glumac, Predicted: glumac (Probability: 0.6982706189)
-Sample 32: Correct: glumac, Predicted: porno-glumac (Probability: 0.2876600623)
-Sample 33: Correct: pjesnik, Predicted: porno-glumac (Probability: 0.9362216592)
-Sample 34: Correct: pjesnik, Predicted: politiÄŤar (Probability: 0.2040954083)
-Sample 35: Correct: sportaĹˇ, Predicted: porno-glumac (Probability: 0.3430835605)
-Sample 36: Correct: pjesnik, Predicted: politiÄŤar (Probability: 0.1389628798)
-Sample 37: Correct: foto-model, Predicted: pjevaÄŤ (Probability: 0.3235840797)
-Sample 38: Correct: glumac, Predicted: politiÄŤar (Probability: 0.4291328490)
-Sample 39: Correct: politiÄŤar, Predicted: glumac (Probability: 0.5179610252)
-Sample 40: Correct: vojnik, Predicted: pjesnik (Probability: 0.5142352581)
-Sample 41: Correct: znanstvenik, Predicted: politiÄŤar (Probability: 0.2883464098)
-Sample 42: Correct: pjesnik, Predicted: politiÄŤar (Probability: 0.6147323251)
-Sample 43: Correct: glumac, Predicted: glumac (Probability: 0.8399860263)
-Sample 44: Correct: politiÄŤar, Predicted: porno-glumac (Probability: 0.2599131763)
-Sample 45: Correct: glumac, Predicted: politiÄŤar (Probability: 0.5101770163)
-Sample 46: Correct: glumac, Predicted: glumac (Probability: 0.6807811856)
-Sample 47: Correct: glumac, Predicted: porno-glumac (Probability: 0.8739170432)
-Sample 48: Correct: porno-glumac, Predicted: glumac (Probability: 0.4414125085)
-Sample 49: Correct: pjevaÄŤ, Predicted: glumac (Probability: 0.6514189839)
-Sample 50: Correct: kompozitor, Predicted: politiÄŤar (Probability: 0.3809828758)
-Sample 51: Correct: politiÄŤar, Predicted: glumac (Probability: 0.5714597702)
-Sample 52: Correct: politiÄŤar, Predicted: pjesnik (Probability: 0.2599783838)
-Sample 53: Correct: porno-glumac, Predicted: glumac (Probability: 0.2184266150)
-Sample 54: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.7130873799)
-Sample 55: Correct: politiÄŤar, Predicted: glumac (Probability: 0.8985545635)
-Sample 56: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.5637015700)
-Sample 57: Correct: pjevaÄŤ, Predicted: porno-glumac (Probability: 0.3418380320)
-Sample 58: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.9101575613)
-Sample 59: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.9177358150)
-Sample 60: Correct: pjevaÄŤ, Predicted: pjesnik (Probability: 0.3229269385)
-Sample 61: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.9481067657)
-Sample 62: Correct: pjevaÄŤ, Predicted: pjevaÄŤ (Probability: 0.4306292534)
-Sample 63: Correct: politiÄŤar, Predicted: porno-glumac (Probability: 0.8353541493)
-Sample 64: Correct: kompozitor, Predicted: porno-glumac (Probability: 0.3896752596)
-Sample 65: Correct: pjevaÄŤ, Predicted: glumac (Probability: 0.9056411386)
-Sample 66: Correct: pjevaÄŤ, Predicted: politiÄŤar (Probability: 0.1640127748)
-Sample 67: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.4365672469)
-Sample 68: Correct: pjesnik, Predicted: pjesnik (Probability: 0.1860574037)
-Sample 69: Correct: glumac, Predicted: glumac (Probability: 0.1881865263)
-Sample 70: Correct: glumac, Predicted: glumac (Probability: 0.6464815140)
-Sample 71: Correct: glumac, Predicted: glumac (Probability: 0.9361616969)
-Sample 72: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.6629971862)
-Sample 73: Correct: tv-voditelj, Predicted: porno-glumac (Probability: 0.5923284888)
-Sample 74: Correct: porno-glumac, Predicted: pjevaÄŤ (Probability: 0.1846403629)
-Sample 75: Correct: glumac, Predicted: glumac (Probability: 0.4571159482)
+Sample 1: Correct: pjesnik, Predicted: pjesnik (Probability: 0.6977367997)
+Sample 2: Correct: porno-glumac, Predicted: politiÄŤar (Probability: 0.7177448273)
+Sample 3: Correct: glumac, Predicted: pjesnik (Probability: 0.8215563297)
+Sample 4: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.9964658022)
+Sample 5: Correct: politiÄŤar, Predicted: pjesnik (Probability: 0.9794801474)
+Sample 6: Correct: politiÄŤar, Predicted: glumac (Probability: 0.9300479293)
+Sample 7: Correct: pjesnik, Predicted: pjesnik (Probability: 0.7664135098)
+Sample 8: Correct: vojnik, Predicted: pjesnik (Probability: 0.2233676016)
+Sample 9: Correct: znanstvenik, Predicted: politiÄŤar (Probability: 0.8734163046)
+Sample 10: Correct: pjesnik, Predicted: pjesnik (Probability: 0.4545760453)
+Sample 11: Correct: pjevaÄŤ, Predicted: pjevaÄŤ (Probability: 0.2922824025)
+Sample 12: Correct: politiÄŤar, Predicted: pjevaÄŤ (Probability: 0.8280424476)
+Sample 13: Correct: glumac, Predicted: politiÄŤar (Probability: 0.7544292212)
+Sample 14: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.5496668816)
+Sample 15: Correct: pjesnik, Predicted: politiÄŤar (Probability: 0.9052840471)
+Sample 16: Correct: filozof, Predicted: pjesnik (Probability: 0.7003136873)
+Sample 17: Correct: glumac, Predicted: pjevaÄŤ (Probability: 0.9183052182)
+Sample 18: Correct: pjevaÄŤ, Predicted: pjevaÄŤ (Probability: 0.5929275751)
+Sample 19: Correct: pjesnik, Predicted: pjesnik (Probability: 0.3836843669)
+Sample 20: Correct: pjevaÄŤ, Predicted: pjevaÄŤ (Probability: 0.5001287460)
+Sample 21: Correct: vojnik, Predicted: politiÄŤar (Probability: 0.9973234534)
+Sample 22: Correct: pjevaÄŤ, Predicted: pjevaÄŤ (Probability: 0.6377381682)
+Sample 23: Correct: pjesnik, Predicted: glumac (Probability: 0.8584450483)
+Sample 24: Correct: pjesnik, Predicted: pjevaÄŤ (Probability: 0.7533948421)
+Sample 25: Correct: politiÄŤar, Predicted: glumac (Probability: 0.4307161868)
+Sample 26: Correct: pjesnik, Predicted: pjesnik (Probability: 0.9485391378)
+Sample 27: Correct: glumac, Predicted: politiÄŤar (Probability: 0.4864314198)
+Sample 28: Correct: sportaĹˇ, Predicted: politiÄŤar (Probability: 0.8663603067)
+Sample 29: Correct: pjesnik, Predicted: glumac (Probability: 0.9589964747)
+Sample 30: Correct: foto-model, Predicted: porno-glumac (Probability: 0.8013665676)
+Sample 31: Correct: glumac, Predicted: glumac (Probability: 0.9911170006)
+Sample 32: Correct: glumac, Predicted: glumac (Probability: 0.6204472780)
+Sample 33: Correct: pjesnik, Predicted: porno-glumac (Probability: 0.9162518382)
+Sample 34: Correct: pjesnik, Predicted: politiÄŤar (Probability: 0.9505971074)
+Sample 35: Correct: sportaĹˇ, Predicted: sportaĹˇ (Probability: 0.4024262726)
+Sample 36: Correct: pjesnik, Predicted: pjevaÄŤ (Probability: 0.5594861507)
+Sample 37: Correct: foto-model, Predicted: porno-glumac (Probability: 0.4043280184)
+Sample 38: Correct: glumac, Predicted: politiÄŤar (Probability: 0.9258399606)
+Sample 39: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.5748045444)
+Sample 40: Correct: vojnik, Predicted: pjesnik (Probability: 0.8854751587)
+Sample 41: Correct: znanstvenik, Predicted: porno-glumac (Probability: 0.2861450911)
+Sample 42: Correct: pjesnik, Predicted: politiÄŤar (Probability: 0.5398771167)
+Sample 43: Correct: glumac, Predicted: glumac (Probability: 0.9886826873)
+Sample 44: Correct: politiÄŤar, Predicted: sportaĹˇ (Probability: 0.3658795059)
+Sample 45: Correct: glumac, Predicted: glumac (Probability: 0.9872069955)
+Sample 46: Correct: glumac, Predicted: glumac (Probability: 0.5005698800)
+Sample 47: Correct: glumac, Predicted: porno-glumac (Probability: 0.8914592266)
+Sample 48: Correct: porno-glumac, Predicted: politiÄŤar (Probability: 0.9824596643)
+Sample 49: Correct: pjevaÄŤ, Predicted: glumac (Probability: 0.9210720062)
+Sample 50: Correct: kompozitor, Predicted: politiÄŤar (Probability: 0.4153301418)
+Sample 51: Correct: politiÄŤar, Predicted: glumac (Probability: 0.9442411065)
+Sample 52: Correct: politiÄŤar, Predicted: pjesnik (Probability: 0.7400622368)
+Sample 53: Correct: porno-glumac, Predicted: glumac (Probability: 0.8478262424)
+Sample 54: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.8391819596)
+Sample 55: Correct: politiÄŤar, Predicted: glumac (Probability: 0.8092730641)
+Sample 56: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.7423808575)
+Sample 57: Correct: pjevaÄŤ, Predicted: glumac (Probability: 0.4491996169)
+Sample 58: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.7514855266)
+Sample 59: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.9443300962)
+Sample 60: Correct: pjevaÄŤ, Predicted: pjesnik (Probability: 0.6064592004)
+Sample 61: Correct: porno-glumac, Predicted: politiÄŤar (Probability: 0.5064637661)
+Sample 62: Correct: pjevaÄŤ, Predicted: pjevaÄŤ (Probability: 0.8134613037)
+Sample 63: Correct: politiÄŤar, Predicted: porno-glumac (Probability: 0.8862917423)
+Sample 64: Correct: kompozitor, Predicted: foto-model (Probability: 0.2633936405)
+Sample 65: Correct: pjevaÄŤ, Predicted: glumac (Probability: 0.9991532564)
+Sample 66: Correct: pjevaÄŤ, Predicted: politiÄŤar (Probability: 0.4944772124)
+Sample 67: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.6401526928)
+Sample 68: Correct: pjesnik, Predicted: pjesnik (Probability: 0.4764100313)
+Sample 69: Correct: glumac, Predicted: pjevaÄŤ (Probability: 0.8315396905)
+Sample 70: Correct: glumac, Predicted: glumac (Probability: 0.9329476357)
+Sample 71: Correct: glumac, Predicted: glumac (Probability: 0.9629538655)
+Sample 72: Correct: politiÄŤar, Predicted: politiÄŤar (Probability: 0.8171105385)
+Sample 73: Correct: tv-voditelj, Predicted: tv-voditelj (Probability: 0.4679282606)
+Sample 74: Correct: porno-glumac, Predicted: porno-glumac (Probability: 0.4883020818)
+Sample 75: Correct: glumac, Predicted: pjevaÄŤ (Probability: 0.5165564418)
 
-Overall Test Sample Prediction Success: 34.67%
-Overall Test Sample Prediction Failure: 65.33%
+Overall Test Sample Prediction Success: 40.00%
+Overall Test Sample Prediction Failure: 60.00%
