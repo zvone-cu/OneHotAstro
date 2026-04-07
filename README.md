@@ -22,7 +22,7 @@ Kako bi ovi podaci bili prikladni za neuronsku mrežu, koristi se **One-Hot kodi
 ### Arhitektura neuronske mreže
 train.py koristi model tzv. "Deep Sequential Multi-Layer Perceptron" (MLP) tip neuralne mreže za klasifikaciju u više klasa; modeliran je pomoću Keras/TensorFlow python paketa.
 - **Ulazni sloj:** 120 čvorova (one-hot kodirani položaji 10 planeta i 12 zodijačkih znakova ).    
-Ulazi su ponderirani u omjeru 4:1, tako da njihov značaj opada od sunca prema sporom plutonu koji više utječe generacijski
+Ulazi su ponderirani u omjeru 5:1, tako da njihov značaj opada od sunca prema sporom plutonu koji više utječe generacijski
 - **Unutarnji slojevi:**:
 - Sloj 1: 256 neurona, ReLU aktivacija, 30% random dropout.
 - Sloj 2: 512 neurona, ReLU aktivacija, 35% random dropout.
@@ -44,30 +44,31 @@ Napomena: Svi gusti slojevi koriste inicijalizaciju težina random_normal
 - Primjer izvještaja treniranja sa odrađenih 38 epoha i dostignutom točnošču predviđanja na 10% evaluacijskih podataka **od 40% , što je skoro 1 red veličine (10x) više od slučajog pogađanja** (1/15=6.7%)
 ```
 Epoch 1/400
-21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.1679 - loss: 2.5446   
-Epoch 1: val_accuracy improved from None to 0.20000, saving model to models/Astrolog1_best_zodiac_v1.keras
+20/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.1637 - loss: 2.5298
+Epoch 1: val_accuracy improved from None to 0.17333, saving model to models/Astrolog1_best_zodiac_v1.keras
 
 Epoch 1: finished saving model to models/Astrolog1_best_zodiac_v1.keras
-22/22 ━━━━━━━━━━━━━━━━━━━━ 3s 35ms/step - accuracy: 0.2259 - loss: 2.4205 - val_accuracy: 0.2000 - val_loss: 2.2232
+22/22 ━━━━━━━━━━━━━━━━━━━━ 3s 37ms/step - accuracy: 0.1961 - loss: 2.4461 - val_accuracy: 0.1733 - val_loss: 2.2992
 Epoch 2/400
-21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.2562 - loss: 2.2482
-Epoch 2: val_accuracy did not improve from 0.20000
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.2407 - loss: 2.2760 - val_accuracy: 0.2000 - val_loss: 2.2272
+21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.2410 - loss: 2.2689
+Epoch 2: val_accuracy improved from 0.17333 to 0.20000, saving model to models/Astrolog1_best_zodiac_v1.keras
+
+Epoch 2: finished saving model to models/Astrolog1_best_zodiac_v1.keras
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 21ms/step - accuracy: 0.2467 - loss: 2.2752 - val_accuracy: 0.2000 - val_loss: 2.2972
 ...
 ...
+Epoch 28/400
+18/22 ━━━━━━━━━━━━━━━━━━━━ 0s 15ms/step - accuracy: 0.8963 - loss: 0.2758
+Epoch 28: val_accuracy did not improve from 0.40000
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 21ms/step - accuracy: 0.8945 - loss: 0.3199 - val_accuracy: 0.2933 - val_loss: 4.1774
 Epoch 29/400
-21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.9345 - loss: 0.2115
+22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 13ms/step - accuracy: 0.9039 - loss: 0.2809 
 Epoch 29: val_accuracy did not improve from 0.40000
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.9287 - loss: 0.2096 - val_accuracy: 0.3467 - val_loss: 4.3091
-Epoch 30/400
-21/22 ━━━━━━━━━━━━━━━━━━━━ 0s 12ms/step - accuracy: 0.9276 - loss: 0.2283
-Epoch 30: val_accuracy did not improve from 0.40000
-22/22 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - accuracy: 0.9198 - loss: 0.2476 - val_accuracy: 0.3467 - val_loss: 4.3192
-3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - accuracy: 0.4000 - loss: 3.0068
+22/22 ━━━━━━━━━━━━━━━━━━━━ 1s 18ms/step - accuracy: 0.8975 - loss: 0.2923 - val_accuracy: 0.3600 - val_loss: 4.0076
+3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - accuracy: 0.4000 - loss: 3.0580
 
-Evaluation Scores: Loss, Accuracy = [3.0067710876464844, 0.4000000059604645]
-3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 52ms/step 
-
+Evaluation Scores: Loss, Accuracy = [3.0579819679260254, 0.4000000059604645]
+3/3 ━━━━━━━━━━━━━━━━━━━━ 0s 54ms/step
 ```
 
 
@@ -133,8 +134,8 @@ Skripta će ispisati modelom predviđene vjerojatnosti pojedine profesije za sva
 Kao test primjer dani su podaci 2 poznata pisca, i njihovi rezultati , koji možda znače da bi bili još bolji glumci ili pjevači nego što su pisci, što je doduše teško za povjerovat:    
 ```
 Predicted rezults for:
-Name: Thomas_Bernhard, Best fit Index: 7, Best fit Label: političar, Probability: 0.7437777519
-Name: Svetislav_Basara, Best fit Index: 3, Best fit Label: glumac, Probability: 0.9657484889
+Name: Thomas_Bernhard, Best fit Index: 3, Best fit Label: glumac, Probability: 0.7900429368
+Name: Svetislav_Basara, Best fit Index: 6, Best fit Label: pjevač, Probability: 0.4667156935
 ```
 
 

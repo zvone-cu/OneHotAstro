@@ -1,7 +1,7 @@
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1775552068.940727   13112 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1775556637.159042     264 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1775552071.697877   13112 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1775556639.977989     264 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 x preprocessed = [[0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0.
   0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0.
   0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0.
@@ -12,20 +12,20 @@ x preprocessed = [[0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0
   0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0.
   0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0.
   0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0.]]
-I0000 00:00:1775552072.355333   13112 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+I0000 00:00:1775556640.664285     264 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
 To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
 WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
-1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 150ms/step
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 158ms/step
 
-Predicted rezults, probabilities= [[0.0000000325 0.0016856795 0.0000800666 0.247        0.0001930899
-  0.0031500286 0.0009416868 0.74377775   0.0009186496 0.000002325
-  0.0002433447 0.0000305805 0.000004531  0.0017579043 0.0002143556]
- [0.           0.0001267892 0.0000022704 0.9657485    0.0000000394
-  0.0007895076 0.0027845749 0.030495837  0.0000423648 0.0000000029
-  0.0000005471 0.0000009159 0.0000002226 0.000007964  0.0000005137]]
+Predicted rezults, probabilities= [[0.0000003376 0.038256317  0.0003827394 0.79004294   0.0002096583
+  0.0009562332 0.017668819  0.14604622   0.000995088  0.0000070683
+  0.0001300072 0.0001993169 0.0006065345 0.001267848  0.0032309967]
+ [0.0000000613 0.017914899  0.0002875036 0.40052554   0.0000820708
+  0.0002625089 0.4667157    0.10794304   0.0028074363 0.0000016094
+  0.0000388969 0.0001880725 0.0016294598 0.0003194039 0.0012837129]]
 
-Predicted rezults, best fit position= [7 3]
+Predicted rezults, best fit position= [3 6]
 
 Predicted rezults for:
-Name: Thomas_Bernhard, Best fit Index: 7, Best fit Label: politiÄŤar, Probability: 0.7437777519
-Name: Svetislav_Basara, Best fit Index: 3, Best fit Label: glumac, Probability: 0.9657484889
+Name: Thomas_Bernhard, Best fit Index: 3, Best fit Label: glumac, Probability: 0.7900429368
+Name: Svetislav_Basara, Best fit Index: 6, Best fit Label: pjevaÄŤ, Probability: 0.4667156935

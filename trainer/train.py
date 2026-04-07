@@ -42,8 +42,8 @@ def train (histogram_YES: bool  ,   saveModel : bool, epohe : int)     :  # Defi
     # 10 planets are used, each represented by 12 one-hot encoded inputs (total 120 features)
     num_planets = 10
     inputs_per_planet = 12
-    # Define the range of influence (Sun = 4.0x, Pluto = 1.0x)
-    start_weight = 4.0
+    # Define the range of influence (Sun = 5.0x, Pluto = 1.0x)
+    start_weight = 5.0
     end_weight = 1.0
     
     # Calculate the step decrement for linear change across the 10 planets
